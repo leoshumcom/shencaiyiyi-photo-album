@@ -36,11 +36,10 @@ export async function onRequest(context) {
     // Rate limiting by IP
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     const rateKey = `liked:${id}:${ip}`;
-    const lastLike = await env.SHENCAIYIYI_KV.get(rateKey);
-    
+
     if (action === 'like') {
+      const lastLike = await env.SHENCAIYIYI_KV.get(rateKey);
       if (lastLike) {
-        // Already liked within rate limit window (1 hour)
         const timeSince = Date.now() - parseInt(lastLike);
         if (timeSince < 60000) { // 1 minute cooldown
           return new Response(JSON.stringify({ error: '请稍后再点赞' }), {
@@ -64,7 +63,7 @@ export async function onRequest(context) {
       let count = parseInt(await env.SHENCAIYIYI_KV.get(`like:${id}`) || '0');
       if (count > 0) count--;
       await env.SHENCAIYIYI_KV.put(`like:${id}`, count.toString());
-      await env.SHENCAIYIYI_KV.delete(rateKey);
+      await env.SHENCAIYIYI_KV.delete(rateKey).catch(() => {});
       
       return new Response(JSON.stringify({ likes: count }), {
         headers: { 'Content-Type': 'application/json', ...corsHeaders }
@@ -78,7 +77,7 @@ export async function onRequest(context) {
 
   } catch (err) {
     console.error('Like API error:', err);
-    return new Response(JSON.stringify({ error: 'Internal server error' }), {
+    return new Response(JSON.stringify({ error: err.message || 'Internal server error' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json', ...corsHeaders }
     });

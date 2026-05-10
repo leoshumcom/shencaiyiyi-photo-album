@@ -3,7 +3,7 @@
    ============================================================ */
 
 const API_BASE = '/api';
-const R2_BASE = 'https://pub-<YOUR_PUBLIC_BUCKET_URL>.r2.dev';
+const R2_BASE = '/api/image';
 let photoId = null;
 
 // ---- Initialize ----
@@ -65,7 +65,7 @@ async function loadPhotoDetail(id) {
 
 // ---- Render Detail ----
 function renderDetail(photo) {
-  document.getElementById('detailPhotoImg').src = `${R2_BASE}/${photo.file}`;
+  document.getElementById('detailPhotoImg').src = `${R2_BASE}/${encodeURIComponent(photo.file)}`;
   document.getElementById('detailPhotoName').textContent = photo.name;
   document.getElementById('detailDescription').textContent = photo.description || '没有描述信息。';
   document.getElementById('detailLikeCount').textContent = `❤️ ${photo.likes || 0}`;

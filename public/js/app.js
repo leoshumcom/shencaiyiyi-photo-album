@@ -3,7 +3,7 @@
    ============================================================ */
 
 const API_BASE = '/api';
-const R2_BASE = 'https://pub-<YOUR_PUBLIC_BUCKET_URL>.r2.dev';
+const R2_BASE = '/api/image';
 let photosData = [];
 let currentPhotoId = null;
 
@@ -81,7 +81,7 @@ function renderPhotos(photos) {
 
     card.innerHTML = `
       <div class="photo-frame">
-        <img src="${R2_BASE}/${photo.file}" alt="${photo.name}" loading="lazy"
+        <img src="${R2_BASE}/${encodeURIComponent(photo.file)}" alt="${photo.name}" loading="lazy"
              onerror="this.parentElement.innerHTML='<div style=\\'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#333;color:#666;font-family:Press Start 2P,monospace;font-size:10px;text-align:center;padding:10px\\'>🖼️<br>图片丢失</div>'">
       </div>
       <div class="photo-info">
@@ -110,7 +110,7 @@ async function openLightbox(photoId) {
   const likeBtn = document.getElementById('lightboxLikeBtn');
   const likeCount = document.getElementById('lightboxLikeCount');
 
-  img.src = `${R2_BASE}/${photo.file}`;
+  img.src = `${R2_BASE}/${encodeURIComponent(photo.file)}`;
   name.textContent = photo.name;
   likeCount.textContent = photo.likes || 0;
   
