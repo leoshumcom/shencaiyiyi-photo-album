@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 ShenCaiYiYi — 像素相册</title>
+  <meta name="description" content="ShenCaiYiYi.com 像素风格电子相册 - Minecraft主题照片墙">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABfElEQVRYw+2VvUoDQRSFv0mMooiF+AMi2AiWdhYWP4KNoIWNhY2NhY2NhY2NhY2NhY2NhY2NhYX4ByIiIiIiKj4GZs1udjebuCZZu+XAgWHmzrlnzswd5j+YzWZEUZQ0NjYWRFGUDAYD0vf3dxEEAdVq9ccBAI/HQ6/XE/V6XUveldFoxPl8TjKZJJVKzX0GAB6PB8/zUKlUqNfriwPodDo0m02azSZKKSmlhFIK3/dnj3AK0+lU9Pt95vO5lFKSzWYFwHQ6FYvFQhBCiOFwKAKDwaDnv2+I53x4PA+ABMh/TWQ8Hiv6CwBEUZR6U4qiLEKIAIDxeCx931cA0vd9JYQQALVaLQMwHo/dc3W3221W/oZSSt3LyWQSAKytrSWXy4Xb29sKwO12K3q9noxGo3CxWEillDIMw8CyrJmMsywL0zQxTROlFIGYiASJRIJyuUw+n1fT6VSMx2OhlJJRFGFZFpqmzf/X3UeapuG6rmJ7e1udnp5yfHzM1tYW9Xqd0WhEGIb4vk+32yWXy/0KAKIoYmdn5/vF6XRKJpNhd3eXIAgYDAYAwjAMf5f9A7uBB1SJj4VlAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="css/pixel-style.css">
+</head>
+<body>
+
+  <!-- Floating clouds -->
+  <div class="cloud" style="top: 80px; left: -200px; animation-duration: 25s;"></div>
+  <div class="cloud" style="top: 160px; left: -200px; animation-duration: 35s; animation-delay: -10s; width: 160px;"></div>
+  <div class="cloud" style="top: 50px; left: -200px; animation-duration: 30s; animation-delay: -20s; width: 100px;"></div>
+
+  <!-- Header -->
+  <header class="pixel-header">
+    <a href="/" class="header-title">
+      <span class="pixel-icon">🎮</span>
+      ShenCaiYiYi
+    </a>
+    <nav class="header-nav">
+      <a href="/" class="pixel-btn gold">🏠 首页</a>
+      <a href="/?random=1" class="pixel-btn green">🎲 随机</a>
+      <a href="/photo.html" class="pixel-btn" id="randomPhotoBtn">✨ 随便看看</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <span class="stat-value" id="totalPhotos">0</span>
+        <span class="stat-label">📷 照片</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="totalLikes">0</span>
+        <span class="stat-label">❤️ 点赞</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="totalComments">0</span>
+        <span class="stat-label">💬 留言</span>
+      </div>
+    </div>
+
+    <!-- In-Game Quote -->
+    <div style="text-align:center; margin-bottom: 20px; font-family: 'Press Start 2P', monospace; font-size: 10px; color: rgba(255,255,255,0.7); text-shadow: 1px 1px 0 rgba(0,0,0,0.5);">
+      ⚡ 每一张照片，都是一段传奇 ⚡
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜索照片..." autocomplete="off">
+    </div>
+
+    <!-- Photo Grid -->
+    <div id="photoGrid" class="photo-grid"></div>
+
+    <!-- Loading -->
+    <div id="loader" class="crafting-loader">
+      <div class="crafting-grid" id="craftingLoader">
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell active"></div>
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell"></div>
+        <div class="crafting-cell"></div>
+      </div>
+      <div class="crafting-loader-text">加载中...</div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <div class="grass-block"></div>
+      <h2>🌍 世界是空的</h2>
+      <p>还没有照片，等待冒险家上传第一张图片...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pixel-footer">
+    <div class="footer-text">
+      © 2026 ShenCaiYiYi.com | ⚡ 像素相册 | Built with ❤️
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-overlay" id="lightbox">
+    <div class="modal-content">
+      <button class="modal-close" id="lightboxClose">✕</button>
+      <img id="lightboxImg" src="" alt="Photo">
+      <div class="modal-details">
+        <span id="lightboxName" style="font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;"></span>
+        <button class="modal-like-btn" id="lightboxLikeBtn">❤️ <span id="lightboxLikeCount">0</span></button>
+      </div>
+      <div class="comment-form">
+        <input type="text" class="pixel-input name-input" id="lightboxCommentName" placeholder="昵称" maxlength="20">
+        <input type="text" class="pixel-input comment-input" id="lightboxCommentText" placeholder="说点什么..." maxlength="200">
+        <button class="pixel-btn green" id="lightboxCommentBtn">发送</button>
+      </div>
+      <div class="modal-comments" id="lightboxComments">
+        <div class="no-comments">暂无留言，抢个沙发！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="pixel-toast" id="toast"></div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop">⬆</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

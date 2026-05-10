@@ -1,0 +1,14 @@
+{
+  "name": "shencaiyiyi-photo-album",
+  "version": "1.0.0",
+  "description": "🎮 ShenCaiYiYi.com 像素风格电子相册 - Minecraft主题照片墙",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy",
+    "upload-images": "node scripts/upload-images.js",
+    "generate-photo-list": "node scripts/generate-photo-list.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,19 @@
+# Wrangler Configuration
+# Cloudflare Pages project config
+
+name = "shencaiyiyi-photo-album"
+compatibility_date = "2025-04-01"
+pages_build_output_dir = "./public"
+
+# KV storage for likes, comments, and photo manifest
+# Update id after creating via: wrangler kv namespace create SHENCAIYIYI_KV
+[[kv_namespaces]]
+binding = "SHENCAIYIYI_KV"
+id = "1ac885d0d8204f0c89f466dcd182b411"
+preview_id = "1ac885d0d8204f0c89f466dcd182b411"
+
+# R2 bucket for image storage
+[[r2_buckets]]
+binding = "PHOTOS_BUCKET"
+bucket_name = "shencaiyiyi-photos"
+preview_bucket_name = "shencaiyiyi-photos"

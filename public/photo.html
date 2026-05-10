@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 照片详情 — ShenCaiYiYi</title>
+  <meta name="description" content="ShenCaiYiYi.com 像素相册 - 照片详情">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABfElEQVRYw+2VvUoDQRSFv0mMooiF+AMi2AiWdhYWP4KNoIWNhY2NhY2NhY2NhY2NhY2NhY2NhYX4ByIiIiIiKj4GZs1udjebuCZZu+XAgWHmzrlnzswd5j+YzWZEUZQ0NjYWRFGUDAYD0vf3dxEEAdVq9ccBAI/HQ6/XE/V6XUveldFoxPl8TjKZJJVKzX0GAB6PB8/zUKlUqNfriwPodDo0m02azSZKKSmlhFIK3/dnj3AK0+lU9Pt95vO5lFKSzWYFwHQ6FYvFQhBCiOFwKAKDwaDnv2+I53x4PA+ABMh/TWQ8Hiv6CwBEUZR6U4qiLEKIAIDxeCx931cA0vd9JYQQALVaLQMwHo/dc3W3221W/oZSSt3LyWQSAKytrSWXy4Xb29sKwO12K3q9noxGo3CxWEillDIMw8CyrJmMsywL0zQxTROlFIGYiASJRIJyuUw+n1fT6VSMx2OhlJJRFGFZFpqmzf/X3UeapuG6rmJ7e1udnp5yfHzM1tYW9Xqd0WhEGIb4vk+32yWXy/0KAKIoYmdn5/vF6XRKJpNhd3eXIAgYDAYAwjAMf5f9A7uBB1SJj4VlAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="css/pixel-style.css">
+</head>
+<body>
+
+  <!-- Floating clouds -->
+  <div class="cloud" style="top: 80px; left: -200px; animation-duration: 25s;"></div>
+  <div class="cloud" style="top: 160px; left: -200px; animation-duration: 35s; animation-delay: -10s; width: 160px;"></div>
+
+  <!-- Header -->
+  <header class="pixel-header">
+    <a href="/" class="header-title">
+      <span class="pixel-icon">🎮</span>
+      ShenCaiYiYi
+    </a>
+    <nav class="header-nav">
+      <a href="/" class="pixel-btn gold">🏠 返回</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="photo-detail-container">
+      <a href="/" class="pixel-btn back-btn" id="backToList">⬅ 返回相册</a>
+
+      <div id="photoLoader" class="crafting-loader">
+        <div class="crafting-grid">
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell active"></div>
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell"></div>
+          <div class="crafting-cell"></div>
+        </div>
+        <div class="crafting-loader-text">加载照片中...</div>
+      </div>
+
+      <div id="photoContent" style="display: none;">
+        <!-- Photo Detail Card -->
+        <div class="photo-detail-card">
+          <div class="detail-image">
+            <img id="detailPhotoImg" src="" alt="Photo">
+          </div>
+
+          <div class="detail-header">
+            <h1 class="detail-title" id="detailPhotoName">照片名称</h1>
+            <div class="detail-actions">
+              <span class="detail-like-count" id="detailLikeCount">❤️ 0</span>
+              <button class="modal-like-btn" id="detailLikeBtn">👍 点赞</button>
+            </div>
+          </div>
+
+          <div class="detail-description" id="detailDescription">
+            没有描述信息。
+          </div>
+
+          <!-- Comments Section -->
+          <div class="comments-section">
+            <h2 class="comments-title">💬 留言板</h2>
+            <div class="comments-list" id="detailCommentsList">
+              <div class="no-comments">暂无留言，来抢沙发吧！</div>
+            </div>
+            <div class="comment-form">
+              <input type="text" class="pixel-input name-input" id="detailCommentName" placeholder="昵称" maxlength="20">
+              <input type="text" class="pixel-input comment-input" id="detailCommentText" placeholder="说点什么..." maxlength="200">
+              <button class="pixel-btn green" id="detailCommentBtn">💬 发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="photoError" class="empty-state" style="display: none;">
+        <div class="grass-block"></div>
+        <h2>❌ 照片未找到</h2>
+        <p>这张照片不存在或已被删除</p>
+        <a href="/" class="pixel-btn gold" style="margin-top: 16px;">🏠 返回首页</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pixel-footer">
+    <div class="footer-text">
+      © 2026 ShenCaiYiYi.com | ⚡ 像素相册 | Built with ❤️
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="pixel-toast" id="toast"></div>
+
+  <script src="js/photo-detail.js"></script>
+</body>
+</html>
