@@ -1,7 +1,21 @@
 /* ============================================================
    🎮 ShenCaiYiYi.com — Image Proxy API
-   Serves images from private R2 bucket through Cloudflare Workers
+   Serves images from private R2 bucket through Cloudflare Pages Functions
    ============================================================ */
+
+const MIME_TYPES = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.bmp': 'image/bmp',
+  '.tiff': 'image/tiff',
+  '.tif': 'image/tiff',
+  '.ico': 'image/x-icon',
+  '.avif': 'image/avif',
+};
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -16,15 +30,21 @@ export async function onRequest(context) {
 
   try {
     const object = await env.PHOTOS_BUCKET.get(filename);
-    
+
     if (!object) {
       return new Response('Image not found', { status: 404 });
     }
 
+    // Determine content type from extension
+    const ext = filename.substring(filename.lastIndexOf('.')).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
     const headers = new Headers();
     object.writeHttpMetadata(headers);
+    headers.set('Content-Type', contentType);
     headers.set('etag', object.httpEtag);
     headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    headers.set('Access-Control-Allow-Origin', '*');
 
     return new Response(object.body, {
       headers,
